@@ -4,7 +4,7 @@
       "hooks": [
         {
           "type": "command",
-          "command": "sh \"$(git rev-parse --show-toplevel)/tools/unity-instances-hook.sh\"",
+          "command": "cmd /c \"$(git rev-parse --show-toplevel)/tools/unity-instances-hook.cmd\"",
           "timeoutSec": 10,
           "statusMessage": "Reading Unity Editor heartbeats",
           "additionalContextLimit": 5000
