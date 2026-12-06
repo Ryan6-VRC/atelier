@@ -1,0 +1,6 @@
+# Project-scoped Codex config (loads when this project is trusted).
+# Mirrors .mcp.json — UnityMCP via the owned vrc-mcp-proxy sibling.
+
+[mcp_servers.UnityMCP]
+command = "uv"
+args = ["run", "--project", "vrc-mcp-proxy", "vrc-mcp-proxy", "--transport", "stdio"]

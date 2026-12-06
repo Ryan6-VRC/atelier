@@ -184,6 +184,8 @@ class Findings:
 # CONVENTIONS.md "The gate" holds both to one anatomy; only the owning repo
 # differs, which matters solely to the link check the child gate runs.
 SKILL_FAMILIES = ('vrc-skills/skills', '.claude/skills')
+# Codex discovers the same trees via .agents/skills/ symlinks — do not enumerate that
+# path here or symlink-resolved duplicates inflate the prose gate.
 
 # A family whose owning repo is present but whose directory is gone is corruption,
 # not absence. Naming directories explicitly took that check away from the child

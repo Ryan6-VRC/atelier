@@ -1,6 +1,6 @@
 # Atelier — an AI-operated workshop for VRChat avatar work
 
-This is a **container workspace** for AI-assisted VRChat avatar work. An agent (Claude Code) **observes** the Unity scene/project and Blender armature, **modifies** them via reviewed editor/Python scripts (or MCP), and **verifies** the result — with **Git the audit trail** for the tools and this meta-repo.
+This is a **container workspace** for AI-assisted VRChat avatar work. A coding agent (**Claude Code** or **OpenAI Codex**) **observes** the Unity scene/project and Blender armature, **modifies** them via reviewed editor/Python scripts (or MCP), and **verifies** the result — with **Git the audit trail** for the tools and this meta-repo. Host wiring: `AGENTS.md` and `docs/agent-hosts.md`.
 
 **Read first**, before any avatar work: `docs/nondestructive.md`, then `docs/workflow.md`.
 
@@ -13,7 +13,7 @@ Atelier/                        (this folder = session cwd; workspace docs + lau
 │  └─ Packages/                 vpm-manifest.json = source of truth; SDK payload reproducible
 ├─ vrc-bridge/                  Python OSC/SteamVR bridge
 ├─ vrc-unity-tools/             Unity editor packages (creator tools, the agent inspection harness, avatar tools)
-├─ vrc-skills/                  Claude Code skills (plugin)
+├─ vrc-skills/                  avatar workflow skills plugin (Agent Skills; Claude Code plugin path or Codex skill root)
 ├─ vrc-blender-tools/           Blender extension (FBX import/prune + shape-key-safe rest-pose bake + Unity FBX export)
 ├─ vrc-patterns/                reusable pattern/gimmick example library (YAML-sourced VPM package; own repo)
 ├─ vrc-mcp-proxy/               owned stdio MCP proxy wrapping the pinned MCP-for-Unity server (allowlist + per-tool transforms)
@@ -50,6 +50,7 @@ Per-system operating details and domain knowledge — install paths, MCP wiring,
 - **`docs/outfits.md`** — base-body (kisekae) clothing conventions. Read before de-conflicting a base under a composed outfit, and before dropping or baking down any layer a base's own FX drives.
 - **`docs/LAYOUT.md`** — venue conventions, **§Vendor mutation** enumerating where a write under `Vendor/` is sanctioned. Read before creating, filing, or writing any asset in a venue.
 - **`docs/bootstrap.md`** — point a fresh agent here to stand the workspace up.
+- **`docs/agent-hosts.md`** / **`docs/codex.md`** — Claude Code vs OpenAI Codex wiring (skills, MCP, hooks).
 - **`docs/new-project.md`** — adding another Unity venue; skip in normal sessions.
 - **`references/README.md`** — routing table of open-source projects we learn from.
 

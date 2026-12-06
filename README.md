@@ -1,6 +1,6 @@
 # Atelier
 
-Atelier is a workspace where a coding agent (Claude Code) does VRChat avatar work end-to-end: it observes the live Unity scene and Blender armature, modifies them through reviewed scripts and purpose-built tools, and verifies the result. It self-drives most of my process with the organization and rigor I'd use given unlimited time. It uses a mix of:
+Atelier is a workspace where a coding agent (**Claude Code** or **OpenAI Codex**) does VRChat avatar work end-to-end: it observes the live Unity scene and Blender armature, modifies them through reviewed scripts and purpose-built tools, and verifies the result. It self-drives most of my process with the organization and rigor I'd use given unlimited time. It uses a mix of:
 
 - Carefully constructed knowledge and routing surfaces to ensure the model reaches the Unity/VRChat information it needs as efficiently as possible.
 - Control of Blender and Unity via MCP, with an additional set of generic chainable tools.
@@ -79,7 +79,7 @@ The [`vrc-patterns`](https://github.com/Ryan6-VRC/vrc-patterns) library is both 
 
 Most Unity plugins and Blender scripts are designed for humans, so they hide complexity behind clever defaults. Tooling built for an AI operator inverts that: legibility beats edge-case cleverness. If a tool cannot do exactly what was asked, it refuses and explains why, so the driving model can understand and adapt. This makes the system robust to the enormous variety of creator assets; there are no brittle hard-coded workarounds to outgrow.
 
-The same philosophy governs the workspace's own working process: project skills in [`.claude/skills/`](.claude/skills/) — [`write-for-agents`](.claude/skills/write-for-agents/SKILL.md) for the writing craft in every doc, skill, and diagnostic an agent will read; [`kickoff`](.claude/skills/kickoff/SKILL.md) and [`dispatch`](.claude/skills/dispatch/SKILL.md) for authoring work briefs and coordinating worker sessions; [`write-pattern-readme`](.claude/skills/write-pattern-readme/SKILL.md) for authoring or rewriting a `vrc-patterns` entry README. (They live in this repo, not the plugin — the skills table above is the workshop's avatar workflows.)
+The same philosophy governs the workspace's own working process: project skills in [`.claude/skills/`](.claude/skills/) (Claude Code) and the same trees via [`.agents/skills/`](.agents/skills/) (OpenAI Codex) — [`write-for-agents`](.claude/skills/write-for-agents/SKILL.md) for the writing craft in every doc, skill, and diagnostic an agent will read; [`kickoff`](.claude/skills/kickoff/SKILL.md) and [`dispatch`](.claude/skills/dispatch/SKILL.md) for authoring work briefs and coordinating worker sessions; [`write-pattern-readme`](.claude/skills/write-pattern-readme/SKILL.md) for authoring or rewriting a `vrc-patterns` entry README. (They live in this repo, not the plugin — the skills table above is the workshop's avatar workflows.) Host wiring: [`docs/agent-hosts.md`](docs/agent-hosts.md).
 
 ## Repos
 
@@ -87,7 +87,7 @@ Cloning this meta-repo gets you the docs + launcher, **not** the tools; each **t
 
 - **[`vrc-unity-tools/`](https://github.com/Ryan6-VRC/vrc-unity-tools)** — Unity editor packages (UPM): the agent inspection/verification harness (`agent-tools`) and the vendor→owned transplant kit (`avatar-tools`). Editor-only, SDK-gated, tested.
 - **[`vrc-blender-tools/`](https://github.com/Ryan6-VRC/vrc-blender-tools)** — the `avatarprep` Blender extension: shape-key-safe rest-pose bake, proportion profiles, armature merge/prune, Unity FBX export. Blender 5.1+, with an N-panel for humans and headless CLIs for agents over the same core.
-- **[`vrc-skills/`](https://github.com/Ryan6-VRC/vrc-skills)** — the Claude Code skills plugin: the import / own / compose / reproportion / menu workflows as repeatable, gated units of work.
+- **[`vrc-skills/`](https://github.com/Ryan6-VRC/vrc-skills)** — avatar workflow skills (Agent Skills pack / Claude Code plugin): the import / own / compose / reproportion / menu workflows as repeatable, gated units of work.
 - **[`vrc-patterns/`](https://github.com/Ryan6-VRC/vrc-patterns)** — a VPM library of reusable, verified avatar patterns, controllers, and drop-in gimmick modules: YAML-sourced (`CompileController`), gated on compile→decompile-equality, with built assets committed only where a prefab references them by GUID. [**Browse the catalog**](https://github.com/Ryan6-VRC/vrc-patterns#find-by-what-you-want-to-build) to find an entry by what you want to build.
 - **[`vrc-bridge/`](https://github.com/Ryan6-VRC/vrc-bridge)** — a Python runtime bridge between SteamVR controller input and VRChat OSC: zero-config discovery (OSCQuery/mDNS), hot-swappable control mappings, camera-system routing.
 - **[`vrc-mcp-proxy/`](https://github.com/Ryan6-VRC/vrc-mcp-proxy)** — an owned stdio MCP interception proxy wrapping the pinned MCP-for-Unity server: validates the upstream tool schemas against a committed baseline, allowlists the tools the agent uses, and applies per-tool request/response transforms so a class of upstream sharp edges is corrected at the moment of failure.
@@ -96,7 +96,7 @@ Cloning this meta-repo gets you the docs + launcher, **not** the tools; each **t
 
 ## Get the workspace running
 
-To assemble the full workspace on a bare machine (clone the sub-repos, install and wire Unity · Blender · the MCP bridges, then verify), point a capable agent at **[`docs/bootstrap.md`](docs/bootstrap.md)**. Prereqs at a glance: Unity Hub + 2022.3.22f1, Blender 5.1+, `git`/`git-lfs`, `uv`, `vrc-get`/ALCOM, Python 3.10+, Claude Code.
+To assemble the full workspace on a bare machine (clone the sub-repos, install and wire Unity · Blender · the MCP bridges, then verify), point a capable agent at **[`docs/bootstrap.md`](docs/bootstrap.md)**. Prereqs at a glance: Unity Hub + 2022.3.22f1, Blender 5.1+, `git`/`git-lfs`, `uv`, `vrc-get`/ALCOM, Python 3.10+, and a coding agent host (**Claude Code** or **OpenAI Codex** — see [`docs/agent-hosts.md`](docs/agent-hosts.md)).
 
 ## Tools
 
