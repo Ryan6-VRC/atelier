@@ -14,12 +14,12 @@ Atelier is a workshop for a **coding agent** that observes Unity/Blender, drives
 | Concern | Claude Code | OpenAI Codex |
 | --- | --- | --- |
 | Standing instructions file | `CLAUDE.md` | `AGENTS.md` → then `CLAUDE.md` |
-| Project skills path | `.claude/skills/` | `.agents/skills/` (symlinks to `.claude/skills/`) |
+| Project skills path | `.claude/skills/` | `.agents/skills/` via `tools/sync-codex-skills.*` → `.claude/skills/` |
 | MCP config | `.mcp.json` | `.codex/config.toml` (`[mcp_servers.UnityMCP]`) |
 | Hooks | `.claude/settings.json` | `.codex/hooks.json` (trust via `/hooks`) |
 | Local MCP extras (e.g. Blender) | `claude mcp add … -s local` | user or project `config.toml` |
 
-Windows clones: enable Git symlinks (`core.symlinks=true` / Developer Mode) so `.agents/skills/*` resolve; otherwise copy the skill folders once after clone.
+Windows clones: run `tools/sync-codex-skills.ps1` after clone (Git's default `core.symlinks=false` turns committed symlinks into text stubs).
 
 ## Out of scope (for now)
 

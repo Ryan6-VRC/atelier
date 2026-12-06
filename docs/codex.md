@@ -16,7 +16,12 @@ Tracked [`.codex/config.toml`](../.codex/config.toml) mirrors [`.mcp.json`](../.
 
 ## Skills
 
-Project skills: `.agents/skills/` → `.claude/skills/`. Invoke with `$skill-name` / `/skills`, or by describing the job so the description matches. Avatar arcs from the `vrc-skills` sibling: install or link that plugin's `skills/` into Codex's skill search path the same way you would for any Agent Skills pack (repo `.agents/skills` or user `~/.agents/skills`).
+Project skills live under `.claude/skills/`. Codex discovers `.agents/skills/`. After clone, link them:
+
+- Windows: `pwsh -File tools/sync-codex-skills.ps1` (Directory Junctions — required when Git `core.symlinks=false`, the Windows default).
+- Unix: `bash tools/sync-codex-skills.sh`
+
+Invoke with `$skill-name` / `/skills`, or by describing the job so the description matches. Avatar arcs from the `vrc-skills` sibling: install or link that plugin's `skills/` into Codex's skill search path the same way you would for any Agent Skills pack (repo `.agents/skills` or user `~/.agents/skills`).
 
 ## Hooks
 
