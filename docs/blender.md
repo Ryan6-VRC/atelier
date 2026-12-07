@@ -26,7 +26,7 @@ Chain multi-step work into one `--python` script: a single launch is determinist
 
 ## Interactive (optional) — Blender MCP
 
-The workspace ships **no `BlenderMCP` entry** — registration is per-machine and optional (`bootstrap.md`), so absent tools are the resting state, not a fault. Wired but still absent: Blender isn't open/connected, or Claude Code needs a restart.
+The workspace ships **no `BlenderMCP` entry** — registration is per-machine and optional (`bootstrap.md`), so absent tools are the resting state, not a fault. Wired but still absent: Blender isn't open/connected, or the agent host needs a restart.
 
 What it buys over headless is **live observation of an open session** — `get_screenshot_of_window_as_image` on the human's actual viewport and UI. The rest overlaps a headless equivalent that runs current source, so prefer that; *Code freshness* below is why an MCP session can silently execute stale `avatarprep`.
 

@@ -1,0 +1,15 @@
+{
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "cmd /c \"$(git rev-parse --show-toplevel)/tools/unity-instances-hook.cmd\"",
+          "timeoutSec": 10,
+          "statusMessage": "Reading Unity Editor heartbeats",
+          "additionalContextLimit": 5000
+        }
+      ]
+    }
+  ]
+}

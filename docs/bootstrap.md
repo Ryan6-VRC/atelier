@@ -34,11 +34,11 @@ Install per your host; all must exist before wiring:
 - **Python 3.10+** and `pyyaml` (`pip install pyyaml`) — Python runs the Unity/Blender tools and the bridge; the prose gate (`tools/check_prose.py`) reads its constants blocks with pyyaml and refuses to run without it rather than parsing them by hand.
 - **`pwsh`** (PowerShell 7+) — `tools/` is PowerShell, and `.claude/settings.json` runs two hooks through it on every file read and every edit. Windows ships `powershell.exe` 5.1, which is **not** `pwsh`: without it those hooks do nothing all session and the suite's pwsh-gated cases skip rather than fail.
 - **`jq`** — the SessionStart hook (`tools/unity-instances-hook.sh`) parses Editor heartbeats and emits its context object with it; without it the hook reports its own blindness and stops.
-- **Claude Code** — the agent host.
+- **A coding agent host** — **Claude Code** and/or **OpenAI Codex** (Desktop Local / CLI). Host wiring (skills paths, MCP, hooks): `docs/agent-hosts.md`; Codex-specific: `docs/codex.md`.
 
 ## 3. Wire it
 
-**MCP config.** The tracked `.mcp.json` carries only machine-invariant servers (currently `UnityMCP`) — nothing to fill in. Machine-specific servers (paths, private projects) register at **local scope** instead: `claude mcp add <Name> -s local -e KEY=VAL -- <command>` — the optional BlenderMCP at the end of this section is the only one the workspace itself names.
+**MCP config.** The tracked `.mcp.json` (Claude Code) and `.codex/config.toml` (OpenAI Codex) carry the same machine-invariant `UnityMCP` stdio server — nothing to fill in. Machine-specific servers (paths, private projects) register at **local/user scope** instead: Claude `claude mcp add <Name> -s local -e KEY=VAL -- <command>`; Codex user or trusted project `config.toml`. The optional BlenderMCP at the end of this section is the only one the workspace itself names.
 
 **VPM packages — seed the repos, then resolve.** `vpm-manifest.json` pins community packages (VRCFury, Modular Avatar/NDMF, lilToon, Poiyomi, av3emulator, …) whose payloads are reproduced from it, not kept. A bare machine has only the official VRChat repo registered, so a raw `vrc-get resolve` fails "package not found" for most of them. **ALCOM/VCC bundles the curated community repo set** — the supported way to seed them; or `vrc-get repo add
 <url>` each. Then:
@@ -54,7 +54,7 @@ Two shapes to recognize before reading output as failure: `install` prints a sca
 
 `vrc-get` resolves/upgrades but **cannot create** a project — `AvatarProject`'s seed skeleton already ships it, so the seed clone is enough.
 
-**Unity MCP.** Claude Code connects through the owned **`vrc-mcp-proxy`** (the shipped `.mcp.json` runs `uv run --project vrc-mcp-proxy …` over **stdio**), which spawns the **pinned** upstream MCP-for-Unity server itself and relays JSON-RPC — allowlisting tools and applying per-tool transforms. The **upstream server pin and its bump runbook live in the proxy repo** (`vrc-mcp-proxy/docs/bump-runbook.md`); that runbook owns every version bump — don't chase one from here.
+**Unity MCP.** The coding agent connects through the owned **`vrc-mcp-proxy`** (`.mcp.json` / `.codex/config.toml` run `uv run --project vrc-mcp-proxy …` over **stdio**), which spawns the **pinned** upstream MCP-for-Unity server itself and relays JSON-RPC — allowlisting tools and applying per-tool transforms. The **upstream server pin and its bump runbook live in the proxy repo** (`vrc-mcp-proxy/docs/bump-runbook.md`); that runbook owns every version bump — don't chase one from here.
 
 Per Editor, once: install the in-Editor package (CoplayDev/unity-mcp, MIT) — *Window → MCP for Unity → Configure All Detected Clients* registers the client. Pin the Unity-side git URL to the **tag matching the proxy's server pin**, not `#main`: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#<proxy-pin-tag>`. The package-update flow is unchanged — Package Manager → *MCP for Unity* → **Update**, or delete the `packages-lock.json` entry to re-resolve.
 
